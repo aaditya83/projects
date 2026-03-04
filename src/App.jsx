@@ -42,7 +42,7 @@ function App() {
     <>
       <Navbar />
 
-      <div className="px-3 md:px-0 max-w-xl mx-auto bg-purple-500 p-4 md:p-6 my-5 border:4px solid black-300">
+      <div className="px-3 md:px-0 max-w-xl mx-auto bg-purple-500 p-4 md:p-6 my-5 rounded-lg">
         
         {/* Add Todo */}
         <div className="my-5">
@@ -59,7 +59,7 @@ function App() {
             <button
               disabled={todo.length < 3}
               onClick={handleadd}
-              className="bg-blue-500 text-white px-4 py-2 rounded disabled:bg-gray-400"
+              className="bg-blue-500 text-white px-4 py-2 rounded disabled:bg-gray-400 whitespace-nowrap"
             >
               Add
             </button>
@@ -93,7 +93,7 @@ function App() {
                     name={item.id}
                     onChange={handlecheck}
                   />
-                  <span className={item.iscomplete ? "line-through" : ""}>
+                  <span className={`break-words ${item.iscomplete ? "line-through" : ""}`}>
                     {item.todo}
                   </span>
                 </div>
